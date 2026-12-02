@@ -1,0 +1,10 @@
+{
+  "name": "korean-guard",
+  "description": "답변·진행 문장이 한국어가 아니면 한국어로 다시 쓰게 하는 훅 (Claude Code·Codex 공용)",
+  "author": {
+    "name": "M1nu0x0",
+    "url": "https://github.com/M1nu0x0"
+  },
+  "repository": "https://github.com/M1nu0x0/claude-korean-guard",
+  "license": "MIT"
+}

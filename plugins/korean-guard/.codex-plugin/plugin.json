@@ -1,0 +1,26 @@
+{
+  "name": "korean-guard",
+  "description": "답변·진행 문장이 한국어가 아니면 한국어로 다시 쓰게 하는 훅 (Claude Code·Codex 공용)",
+  "author": {
+    "name": "M1nu0x0",
+    "url": "https://github.com/M1nu0x0"
+  },
+  "repository": "https://github.com/M1nu0x0/claude-korean-guard",
+  "license": "MIT",
+  "keywords": [
+    "korean",
+    "language",
+    "hooks"
+  ],
+  "interface": {
+    "displayName": "Korean Guard",
+    "shortDescription": "Keep replies in Korean",
+    "longDescription": "프롬프트마다 한국어(존댓말) 응답 지침을 넣고, 도구 호출 앞 진행 문장과 마지막 답변이 한국어가 아니면 한국어로 다시 쓰게 합니다.",
+    "developerName": "M1nu0x0",
+    "category": "Productivity",
+    "capabilities": [
+      "Lifecycle hooks"
+    ],
+    "websiteURL": "https://github.com/M1nu0x0/claude-korean-guard"
+  }
+}
