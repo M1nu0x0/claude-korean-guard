@@ -1,0 +1,11 @@
+{
+  "name": "claude-korean-guard",
+  "interface": { "displayName": "Korean Guard" },
+  "plugins": [
+    {
+      "name": "korean-guard",
+      "source": { "source": "local", "path": "./plugins/korean-guard" },
+      "category": "Productivity"
+    }
+  ]
+}

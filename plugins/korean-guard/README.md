@@ -6,7 +6,12 @@
 
 설치 방법은 [레포 README](../../README.md#설치)에 있습니다.
 
-Codex는 설치만으로 훅을 신뢰하지 않습니다. 설치한 뒤 Codex에서 `/hooks`를 열어 korean-guard 훅을 승인하세요. 승인하기 전에는 훅이 실행되지 않습니다.
+## Codex에서 쓰기
+
+- **훅 승인**: Codex는 설치만으로 훅을 신뢰하지 않습니다. 설치한 뒤 CLI에서는 `/hooks`, 데스크톱 앱에서는 Settings > Hooks를 열어 korean-guard 훅을 승인하세요. 승인하기 전에는 훅이 실행되지 않습니다.
+- **업데이트 뒤 다시 승인**: Codex는 승인을 훅 정의와 플러그인 파일의 해시에 묶어 둡니다. 플러그인을 업데이트해 `korean_guard.py`만 바뀌어도 훅이 승인 전 상태로 돌아가 실행되지 않으니, 업데이트할 때마다 `/hooks`에서 다시 승인하세요.
+- **Windows**: Codex는 Windows에서 `commandWindows`에 적힌 `py -3`(Python 런처)로 훅을 실행합니다. [python.org 설치 파일](https://www.python.org/downloads/windows/)로 Python을 설치하면 `py`가 함께 깔립니다.
+- **마켓플레이스 파일**: Codex용 `.agents/plugins/marketplace.json`과 Claude Code용 `.claude-plugin/marketplace.json`을 함께 둡니다. 두 파일의 마켓플레이스 이름이 같아서 어느 쪽으로 읽어도 플러그인 ID는 `korean-guard@claude-korean-guard`입니다.
 
 ## 동작
 
@@ -52,5 +57,5 @@ Codex는 설치만으로 훅을 신뢰하지 않습니다. 설치한 뒤 Codex�
 
 - 코드 블록, 인라인 코드, URL, 표 행은 판정에서 뺍니다. 기준 수치와 바꾸는 방법은 [판정 기준](#판정-기준)에 있습니다.
 - `Stop`에 걸리면 한글이 적은 줄을 예시로 최대 3개 쓴 그대로 인용하고, 모델이 답변 전체를 다시 읽고 판단합니다. 설명 문장은 한국어이고 명령 출력·식별자를 그대로 옮긴 목록 때문에 걸렸다면 답변을 다시 쓰지 않고 `(한국어 답변이 맞아 다시 쓰지 않습니다.)` 한 줄만 남깁니다. Claude Code는 빈 응답으로 끝내면 다시 응답하게 해서, 한 줄도 없으면 답변 전체가 반복됩니다.
-- `python3`(3.8 이상)이 필요합니다. 훅은 `python3 -I -S`로 실행해 `PYTHON*` 환경변수와 user site, `site` 모듈의 영향을 받지 않습니다.
+- `python3`(3.8 이상)이 필요합니다. Codex를 Windows에서 쓸 때는 `py -3`으로 실행합니다([Codex에서 쓰기](#codex에서-쓰기) 참고). 훅은 `python3 -I -S`로 실행해 `PYTHON*` 환경변수와 user site, `site` 모듈의 영향을 받지 않습니다.
 - `~/.claude/settings.json`이나 `~/.codex/hooks.json`에 같은 훅을 직접 등록해 두었다면 지우세요. 남겨 두면 두 번 실행됩니다.
